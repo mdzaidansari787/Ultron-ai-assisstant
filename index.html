@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultron by Zaidu</title>
+<style>
+:root{--bg:linear-gradient(160deg,#fff 0%,#eae9e4 60%,#d6d7d0 100%);--panel:#e9e8e3;--card:#fbfbf9;--ink:#30352f;--soft:#6a716a;--green:#53674d;--line:#4b585933}
+.dark{--bg:linear-gradient(160deg,#262c24,#10140f);--panel:#181d17;--card:#262d24;--ink:#eef1e9;--soft:#a5afa1;--green:#7f9873;--line:#d2e1c830}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100dvh;overflow:hidden;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;max-width:800px;margin:auto}
+html{background:#d6d7d0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input,.box textarea.field{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 14px}
+button{cursor:pointer}[hidden]{display:none!important}button:disabled{opacity:.5}
+.round{width:44px;height:44px;border-radius:50%;padding:0;flex:none;font-size:20px}
+.go{background:var(--green);color:#fff}
+header{display:flex;gap:8px;align-items:center;padding:12px 16px}
+header span{flex:1;text-align:center;letter-spacing:7px;font-size:13px;padding-left:52px}
+main{flex:1;min-height:0;overflow-y:auto;padding:8px 16px}
+.hero{text-align:center;padding-top:4vh}.hero img{width:112px}.hero b{display:block;letter-spacing:8px;font-size:20px}.hero small{color:var(--soft)}
+.hero h1{font-size:30px;margin-top:22px}.hero p{color:var(--soft);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{text-align:left;padding:16px 12px;font-size:14px}
+.me{margin:12px 0 12px auto;width:fit-content;max-width:85%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:9px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me img{display:block;max-width:100%;max-height:200px;border-radius:10px}
+.bot{margin:16px 0;overflow-wrap:anywhere}.bot b{display:block;font-size:12px;letter-spacing:2px;color:var(--green)}.bot div{white-space:pre-wrap}.bot button{font-size:12px;padding:3px 10px;margin-top:6px}
+footer{padding:6px 14px 10px}.mode{font-size:13px;color:var(--soft);margin:0 4px 8px}.mode select{margin-left:8px}
+.box{border:1px solid var(--line);background:var(--card);border-radius:26px;padding:12px}
+.box textarea{width:100%;border:0;background:none;outline:0;resize:none}
+.tools{display:flex;gap:8px;align-items:center}.tools .go{margin-left:auto}
+#preview{display:flex;gap:10px;align-items:center;margin-bottom:8px}#preview img{height:64px;border-radius:10px}
+.credit{display:block;text-align:center;font-size:10px;letter-spacing:3px;color:var(--soft);margin-top:8px}
+#side{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);background:var(--panel);overflow-y:auto;padding:20px;z-index:2;box-shadow:0 0 0 100vmax #0005}
+#side h2{font-size:15px;color:var(--soft);margin:20px 0 8px;font-weight:500}
+.list{display:flex;flex-direction:column;gap:8px}.list>button,#side>input{text-align:left;width:100%}#side>input{margin-top:16px}
+.row{display:flex;gap:8px;align-items:center}.row .name{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.on{border-color:var(--green)!important}
+dialog{margin:auto;width:min(360px,92vw);border:0;border-radius:20px;background:var(--panel);color:var(--ink);padding:18px}
+dialog label{display:block;font-size:13px;margin:10px 0}dialog label>*{display:block;width:100%}
+#note{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#30352f;color:#fff;padding:8px 14px;border-radius:12px;font-size:13px;width:max-content;max-width:90vw;z-index:5}
+</style>
+</head>
+<body>
+<header><button class="round" id="menu">☰</button><span>ULTRON</span><button class="round" id="find">⌕</button><button class="round" id="shade">◐</button></header>
+<main id="main">
+ <section class="hero" id="hero"><img src="logo.svg" alt="Ultron logo"><b>ULTRON</b><small>● Ready</small><h1 id="hello">How can I help?</h1><p>Your personal AI workspace.</p><div class="grid" id="ideas"></div></section>
+ <div id="chat"></div>
+</main>
+<footer>
+ <label class="mode">More modes<select id="mode"><option value="general">General AI</option><option value="research">Deep research</option><option value="code">Coding assistant</option><option value="study">Study &amp; mathematics</option><option value="write">Writing assistant</option><option value="summary">Summarization</option><option value="translate">Translation</option></select></label>
+ <div id="preview" hidden><img id="thumb" alt=""><button id="unpick">Remove</button></div>
+ <div class="box"><textarea id="input" rows="1" placeholder="Ask Ultron..."></textarea><div class="tools"><button class="round" id="add" aria-label="Add image">＋</button><input type="file" id="file" accept="image/*" hidden><button id="web">Web search</button><button class="round" id="mic">🎙</button><button class="round go" id="send">↑</button></div></div>
+ <small class="credit">ULTRON · BY ZAIDU</small>
+</footer>
+<aside id="side" hidden>
+ <div class="row"><b class="name">ULTRON WORKSPACE</b><button class="round" id="shut">×</button></div>
+ <div class="list" style="margin-top:14px"><button id="fresh">＋ New chat</button><button id="keep">＋ Save current prompt</button><button id="gear">⚙ Workspace settings</button><button id="out">↓ Export all chats</button></div>
+ <input id="query" type="search" placeholder="Search chats...">
+ <h2>Folders</h2><div class="list" id="folders"></div>
+ <h2>Saved prompts</h2><div class="list" id="prompts"></div>
+ <h2>Recent chats</h2><div class="list" id="recent"></div>
+</aside>
+<dialog id="prefs"><form method="dialog">
+ <b>Workspace settings</b>
+ <label>Server address (your Worker URL)<input id="pServer" type="url" placeholder="https://name.account.workers.dev"></label>
+ <label>Your name<input id="pName"></label>
+ <label>Custom instructions<input id="pRules"></label>
+ <label>Voice language<select id="pLang"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="ur-IN">Urdu</option></select></label>
+ <label>Folder for this chat<select id="pFolder"></select></label>
+ <div class="row"><button value="no">Cancel</button><button value="yes" class="go">Save</button></div>
+</form></dialog>
+<div id="note" hidden></div>
+<script>
+const SERVER=''; // paste your Worker URL here, or set it in Workspace settings
+const $=id=>document.getElementById(id);
+let db={chats:[],folders:[],prompts:[],server:SERVER,name:'',rules:'',lang:'en-IN',dark:false};
+try{Object.assign(db,JSON.parse(localStorage.getItem('ultron_v2')||'{}'))}catch{}
+let chat=null,folder='',picture='',web=false,busy=false,timer,ear=null;
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+function note(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('note').hidden=true,3000)}
+function store(){try{localStorage.setItem('ultron_v2',JSON.stringify(db))}catch{note('Storage full. Export and delete old chats.')}}
+function bubble(m){
+ if(m.role==='user'){const d=el('div',{className:'me'});if(m.image)d.append(el('img',{src:m.image}));d.append(m.content);$('chat').append(d);return d}
+ const body=el('div',{textContent:m.content});
+ $('chat').append(el('div',{className:'bot'},el('b',{textContent:'ULTRON'}),body,el('button',{textContent:'Copy',onclick:()=>navigator.clipboard.writeText(body.textContent).then(()=>note('Copied'))})));
+ return body}
+function show(){$('chat').replaceChildren();(chat?.messages||[]).forEach(bubble);$('hero').hidden=!!chat;$('hello').textContent=db.name?`How can I help, ${db.name}?`:'How can I help?';$('main').scrollTop=chat?1e9:0}
+function row(label,open,remove,on){const r=el('div',{className:'row'},el('button',{className:'name'+(on?' on':''),textContent:label,onclick:open}));if(remove)r.append(el('button',{className:'round',textContent:'×',onclick:remove}));return r}
+function side(){
+ const q=$('query').value.toLowerCase();
+ $('folders').replaceChildren(row('All conversations',()=>{folder='';side()},null,!folder),
+  ...db.folders.map(f=>row(f,()=>{folder=f;side()},()=>{if(!confirm('Delete folder? Chats are kept.'))return;db.folders=db.folders.filter(x=>x!==f);db.chats.forEach(c=>{if(c.folder===f)c.folder=''});if(folder===f)folder='';store();side()},folder===f)),
+  el('button',{textContent:'＋ New folder',onclick:()=>{const f=(prompt('Folder name')||'').trim();if(f&&!db.folders.includes(f)){db.folders.push(f);store();side()}}}));
+ $('prompts').replaceChildren(...db.prompts.map((p,i)=>row(p,()=>{$('input').value=p;$('side').hidden=true},()=>{db.prompts.splice(i,1);store();side()})));
+ $('recent').replaceChildren(...db.chats.filter(c=>(!folder||c.folder===folder)&&c.messages.some(m=>m.content.toLowerCase().includes(q))).map(c=>row(c.messages[0].content,()=>{if(busy)return;chat=c;$('side').hidden=true;show()},()=>{if(busy||!confirm('Delete this chat?'))return;db.chats=db.chats.filter(x=>x!==c);if(chat===c){chat=null;show()}store();side()},c===chat)));
+}
+function pick(src=''){picture=src;$('thumb').src=src;$('preview').hidden=!src;$('file').value=''}
+async function send(){
+ const text=$('input').value.trim()||(picture?'Describe this image.':'');
+ if(busy||!text)return;
+ if(!db.server){note('Add your Worker URL in Workspace settings first.');return}
+ if(!chat){chat={folder,messages:[]};db.chats.unshift(chat)}
+ const mine={role:'user',content:text,...(picture&&{image:picture})};
+ chat.messages.push(mine);$('input').value='';pick();show();store();
+ const out=bubble({role:'assistant',content:'Thinking…'});busy=true;$('send').disabled=true;
+ let answer='';
+ try{
+  const res=await fetch(db.server.replace(/\/+$/,''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chat.messages.slice(-9).map((m,i,a)=>i===a.length-1?m:{role:m.role,content:m.content}),mode:$('mode').value,web,rules:[db.name&&'User name: '+db.name,db.rules].filter(Boolean).join('. ')})});
+  if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'Server error '+res.status);
+  const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let rest='';
+  for(;;){const {value,done}=await reader.read();if(done)break;const lines=(rest+value).split('\n');rest=lines.pop();
+   for(const l of lines){if(!l.startsWith('data:'))continue;let d;try{d=JSON.parse(l.slice(5))}catch{continue}
+    answer+=d.response??d.choices?.[0]?.delta?.content??'';if(answer){out.textContent=answer;$('main').scrollTop=1e9}}}
+  if(!answer)throw Error('No answer received.');
+  chat.messages.push({role:'assistant',content:answer});store();
+ }catch(e){out.textContent=(answer?answer+'\n\n':'')+'Error: '+e.message}
+ busy=false;$('send').disabled=false;
+}
+[['✦ Explain anything','Explain in simple words: ','general'],['⌕ Research a topic','Research this topic: ','research'],['⌘ Write or debug code','Help me with this code: ','code'],['▤ Solve a problem','Solve step by step: ','study']].forEach(([label,start,mode])=>$('ideas').append(el('button',{textContent:label,onclick:()=>{$('input').value=start;$('mode').value=mode;$('input').focus()}})));
+$('send').onclick=send;
+$('menu').onclick=()=>{side();$('side').hidden=false};
+$('find').onclick=()=>{side();$('side').hidden=false;$('query').focus()};
+$('shut').onclick=()=>$('side').hidden=true;
+$('query').oninput=side;
+$('shade').onclick=()=>{db.dark=document.documentElement.classList.toggle('dark');store()};
+$('fresh').onclick=()=>{if(busy)return;chat=null;pick();$('side').hidden=true;show()};
+$('keep').onclick=()=>{const p=$('input').value.trim();if(!p)return note('Type a prompt first.');if(!db.prompts.includes(p))db.prompts.push(p);store();side()};
+$('out').onclick=()=>{const text=db.chats.map(c=>c.messages.map(m=>(m.role==='user'?'You: ':'Ultron: ')+m.content).join('\n\n')).join('\n\n---\n\n');el('a',{href:URL.createObjectURL(new Blob([text])),download:'ultron-chats.txt'}).click()};
+$('gear').onclick=()=>{$('side').hidden=true;$('pServer').value=db.server;$('pName').value=db.name;$('pRules').value=db.rules;$('pLang').value=db.lang;$('pFolder').replaceChildren(new Option('None',''),...db.folders.map(f=>new Option(f,f)));$('pFolder').value=chat?.folder||'';$('prefs').returnValue='';$('prefs').showModal()};
+$('prefs').onclose=()=>{if($('prefs').returnValue!=='yes')return;Object.assign(db,{server:$('pServer').value.trim(),name:$('pName').value.trim(),rules:$('pRules').value.trim(),lang:$('pLang').value});if(chat)chat.folder=$('pFolder').value;store();show()};
+$('web').onclick=()=>{web=!web;$('web').classList.toggle('go',web)};
+$('add').onclick=()=>$('file').click();$('unpick').onclick=()=>pick();
+$('file').onchange=async()=>{try{const b=await createImageBitmap($('file').files[0]),k=Math.min(1,1024/Math.max(b.width,b.height)),c=el('canvas',{width:b.width*k,height:b.height*k});c.getContext('2d').drawImage(b,0,0,c.width,c.height);pick(c.toDataURL('image/jpeg',.8))}catch{note('Could not read that image.')}};
+$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return note('Voice input is not supported here.');if(ear)return ear.stop();ear=new SR();ear.lang=db.lang;ear.onresult=e=>$('input').value+=e.results[0][0].transcript;ear.onerror=()=>note('Microphone unavailable.');ear.onend=()=>ear=null;ear.start();note('Listening…')};
+document.documentElement.classList.toggle('dark',db.dark);show();
+</script>
+</body>
+</html>
