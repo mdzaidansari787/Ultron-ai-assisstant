@@ -69,7 +69,7 @@ dialog label{display:block;font-size:13px;margin:10px 0}dialog label>*{display:b
 </form></dialog>
 <div id="note" hidden></div>
 <script>
-const SERVER=''; // paste your Worker URL here, or set it in Workspace settings
+const SERVER='https://ultron-api.zaiduu1911.workers.dev'; // paste your Worker URL here, or set it in Workspace settings
 const $=id=>document.getElementById(id);
 let db={chats:[],folders:[],prompts:[],server:SERVER,name:'',rules:'',lang:'en-IN',dark:false};
 try{Object.assign(db,JSON.parse(localStorage.getItem('ultron_v2')||'{}'))}catch{}
