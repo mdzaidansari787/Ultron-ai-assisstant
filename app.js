@@ -308,7 +308,7 @@
 
     if (state.imageMode) {
       await generateImage(text || 'Create a suitable image based on the attached context.', chat);
-      state.imageMode = false; $('#imageModeBtn').setAttribute('aria-pressed', 'false');
+      state.imageMode = false; $('#imageModeBtn').setAttribute('aria-pressed', 'false'); $('#messageInput').placeholder = 'Message ULTRON…';
       return;
     }
 
@@ -663,13 +663,57 @@
 
     $('#exportAllBtn').addEventListener('click', () => { exportAllChats(); closeSidebar(); });
     $('#composerForm').addEventListener('submit', event => { event.preventDefault(); sendMessage(); });
-    $('#messageInput').addEventListener('input', resizeInput);
+    $('#messageInput').addEventListener('input', () => {
+      resizeInput();
+      if (/(^|\\s)@$/.test($('#messageInput').value)) {
+        $('#attachmentMenu').hidden = true; $('#attachBtn').setAttribute('aria-expanded', 'false');
+        $('#toolsMenu').hidden = false; $('#toolsBtn').setAttribute('aria-expanded', 'true');
+      }
+    });
     $('#messageInput').addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
-    $('#attachBtn').addEventListener('click', () => $('#fileInput').click());
-    $('#fileInput').addEventListener('change', async event => { await handleFiles(event.target.files); event.target.value = ''; });
+    const closeComposerMenus = () => {
+      $('#attachmentMenu').hidden = true; $('#toolsMenu').hidden = true;
+      $('#attachBtn').setAttribute('aria-expanded', 'false'); $('#toolsBtn').setAttribute('aria-expanded', 'false');
+    };
+    $('#attachBtn').addEventListener('click', () => {
+      const opening = $('#attachmentMenu').hidden; closeComposerMenus();
+      $('#attachmentMenu').hidden = !opening; $('#attachBtn').setAttribute('aria-expanded', String(opening));
+    });
+    $('#toolsBtn').addEventListener('click', () => {
+      const opening = $('#toolsMenu').hidden; closeComposerMenus();
+      $('#toolsMenu').hidden = !opening; $('#toolsBtn').setAttribute('aria-expanded', String(opening));
+    });
+    $('#attachmentMenu').addEventListener('click', async event => {
+      const button = event.target.closest('[data-attachment]'); if (!button) return;
+      const action = button.dataset.attachment; closeComposerMenus();
+      if (action === 'camera') $('#cameraInput').click();
+      else if (action === 'photos') $('#photoInput').click();
+      else if (action === 'files') $('#fileInput').click();
+      else if (action === 'plugins') toast('Plugin integrations are not connected to this ULTRON build yet.');
+    });
+    ['cameraInput', 'photoInput', 'fileInput'].forEach(id => {
+      $('#' + id).addEventListener('change', async event => { await handleFiles(event.target.files); event.target.value = ''; });
+    });
+    $('#toolsMenu').addEventListener('click', event => {
+      const button = event.target.closest('[data-tool]'); if (!button || button.disabled) return;
+      const input = $('#messageInput');
+      input.value = input.value.replace(/(^|\\s)@$/, '$1');
+      resizeInput();
+      closeComposerMenus();
+      if (button.dataset.tool === 'image') {
+        state.imageMode = true; setToggle($('#imageModeBtn'), true); $('#messageInput').placeholder = 'Describe the image you want to create…'; $('#messageInput').focus();
+      } else if (button.dataset.tool === 'research') {
+        $('#modeSelect').value = 'research'; state.web = true; setToggle($('#webBtn'), true); toast('Deep research selected. Web search requires your search key.');
+      } else if (button.dataset.tool === 'study') {
+        $('#modeSelect').value = 'study'; toast('Study mode selected.');
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.composer')) closeComposerMenus();
+    });
     $('#webBtn').addEventListener('click', () => { state.web = !state.web; setToggle($('#webBtn'), state.web); toast(state.web ? 'Web search enabled. Tavily key required.' : 'Web search disabled.'); });
     $('#thinkBtn').addEventListener('click', () => { state.thinking = !state.thinking; setToggle($('#thinkBtn'), state.thinking); toast(state.thinking ? 'Reasoning model selected for next reply.' : 'Standard model selected.'); });
-    $('#imageModeBtn').addEventListener('click', () => { state.imageMode = !state.imageMode; setToggle($('#imageModeBtn'), state.imageMode); toast(state.imageMode ? 'Image mode on. Describe the image.' : 'Image mode off.'); });
+    $('#imageModeBtn').addEventListener('click', () => { state.imageMode = !state.imageMode; setToggle($('#imageModeBtn'), state.imageMode); $('#messageInput').placeholder = state.imageMode ? 'Describe the image you want to create…' : 'Message ULTRON…'; toast(state.imageMode ? 'Image mode on. Describe the image.' : 'Image mode off.'); });
     $('#micBtn').addEventListener('click', startVoiceInput);
     $$('.suggestion-card').forEach(button => button.addEventListener('click', () => { $('#messageInput').value = button.dataset.prompt || ''; resizeInput(); sendMessage(); }));
     $('#quickSave').addEventListener('click', event => { event.preventDefault(); saveQuickItem(); });
