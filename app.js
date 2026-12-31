@@ -647,6 +647,7 @@
 
   function initEvents() {
     $('#newChatBtn').addEventListener('click', createChat);
+    $('#newChatTopBtn').addEventListener('click', createChat);
     $('#openSidebar').addEventListener('click', openSidebar); $('#closeSidebar').addEventListener('click', closeSidebar); $('#mobileScrim').addEventListener('click', closeSidebar);
     $('#chatSearch').addEventListener('input', renderHistory); $('#clearSearch').addEventListener('click', () => { $('#chatSearch').value = ''; renderHistory(); });
     $$('.nav-item[data-panel]').forEach(button => button.addEventListener('click', () => { openPanel(button.dataset.panel); closeSidebar(); }));
@@ -659,7 +660,7 @@
       const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
       document.documentElement.dataset.theme = next; localStorage.setItem(STORAGE.theme, next);
     });
-    $('#exportChatBtn').addEventListener('click', exportCurrentChat);
+
     $('#exportAllBtn').addEventListener('click', () => { exportAllChats(); closeSidebar(); });
     $('#composerForm').addEventListener('submit', event => { event.preventDefault(); sendMessage(); });
     $('#messageInput').addEventListener('input', resizeInput);
@@ -685,7 +686,7 @@
   }
 
   function initTheme() {
-    const theme = localStorage.getItem(STORAGE.theme) || 'dark'; document.documentElement.dataset.theme = theme;
+    const theme = localStorage.getItem(STORAGE.theme) || 'light'; document.documentElement.dataset.theme = theme;
   }
 
   function init() {
