@@ -67,3 +67,96 @@
  .message-bubble{font-size:14px;padding:13px 15px}.chat-stream{padding:20px 13px 28px}.panel-drawer{top:62px}.sidebar{width:min(330px,88vw);min-width:min(330px,88vw)}
 }
 @media(max-height:720px) and (max-width:540px){.welcome{padding:10px 0 14px}.hero-mark-wrap{width:100px;height:100px}.hero-mark{width:68px;height:68px}.suggestion-card{min-height:70px}.composer{padding:10px}.composer textarea{min-height:38px}}
+
+
+/* ULTRON mobile-first composer and ChatGPT-style quick menus */
+.composer{position:relative;display:flex;flex-direction:column;gap:0}
+.composer-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.composer-select-wrap{display:flex;align-items:center;gap:9px;min-width:0}
+.composer-select-wrap>span{font-size:10px;letter-spacing:1.1px;font-weight:800;color:#747b84;flex:0 0 auto}
+.composer-select-wrap select{width:100%;min-width:0;height:42px;max-width:none}
+.composer textarea{width:100%;resize:none;line-height:1.5;max-height:180px}
+.composer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:9px}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:8px;min-width:0}
+.toolbar-left .tool-btn{min-width:42px;height:42px;font-size:16px;font-weight:700}
+.toolbar-left .tool-btn span{font-size:12px}
+.plus-btn,.at-btn{width:44px;padding:0!important;font-size:27px!important;border-radius:50%!important}
+.at-btn{font-size:18px!important}
+.composer-popover{position:absolute;z-index:40;bottom:calc(100% + 12px);left:4px;width:min(390px,calc(100vw - 42px));max-height:min(58vh,460px);overflow:auto;padding:10px;border:1px solid rgba(45,52,61,.13);border-radius:22px;background:rgba(255,255,255,.98);box-shadow:0 18px 55px rgba(24,29,36,.19);color:#171a20}
+.composer-popover[hidden]{display:none!important}
+.composer-popover button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 12px;border:0;border-radius:14px;background:transparent;color:inherit;text-align:left}
+.composer-popover button:hover{background:#f0f1f3}
+.composer-popover button:disabled{opacity:.48}
+.composer-popover button>span:last-child{display:flex;flex-direction:column;gap:3px}
+.composer-popover b{font-size:16px;font-weight:600}
+.composer-popover small{font-size:12px;color:#737b85}
+.popover-icon{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;border-radius:50%;background:#eceef0;color:#20252c;font-size:23px}
+.tools-menu{left:58px;width:min(430px,calc(100vw - 42px));padding:14px}
+.tools-menu-title{padding:7px 12px 10px;color:#7b8189;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.tools-menu button{min-height:62px}
+.tool-emoji{width:38px;flex:0 0 38px;text-align:center;font-size:24px}
+.composer .tool-btn[aria-pressed="true"]{background:#fff2d2;border-color:#d5a63f;color:#8a5e0c}
+.composer .mode-select,.composer .model-select{font-size:14px;font-weight:600;color:#252a31}
+.composer-caption{line-height:1.4}
+:root[data-theme="dark"] .composer-mode-row{border-color:var(--line)}
+:root[data-theme="dark"] .composer-select-wrap>span{color:#c0b9a8}
+:root[data-theme="dark"] .composer-popover{background:#252930;color:#f5f3ee;border-color:rgba(238,218,174,.2)}
+:root[data-theme="dark"] .composer-popover button:hover{background:#343a43}
+:root[data-theme="dark"] .composer-popover small{color:#c4c0b7}
+:root[data-theme="dark"] .popover-icon{background:#3b414a;color:#f5f3ee}
+@media(max-width:850px){
+ .sidebar{width:min(390px,88vw);min-width:min(390px,88vw);padding:22px 18px 15px}
+ .brand-copy strong{font-size:19px}.brand-copy small{font-size:11px;letter-spacing:3px}
+ .new-chat-btn{min-height:58px;font-size:18px;border-radius:15px}
+ .new-chat-btn>span{font-size:25px}.new-chat-btn kbd{font-size:12px}
+ .sidebar-search{height:54px;padding:0 14px}.sidebar-search input{font-size:16px}
+ .sidebar-section-title,.sidebar-section-head{font-size:12px;letter-spacing:2px}
+ .nav-list{gap:5px}.nav-item{min-height:54px;padding:12px 13px;font-size:16px;border-radius:12px}
+ .nav-item>span{width:25px;font-size:19px}
+ .sidebar-section-head{padding-top:24px}
+ .history-list{gap:5px}.history-item{min-height:48px;padding:10px 12px;font-size:14px}
+ .history-empty{font-size:14px}
+ .connection-line{font-size:13px;padding:10px 12px 13px}
+ .profile-row{min-height:60px;padding:10px}.profile-row b{font-size:15px}.profile-row small{font-size:12px}.profile-avatar{width:42px;height:42px;font-size:17px}
+ .close-sidebar{width:42px;height:42px;font-size:25px}
+}
+@media(max-width:540px){
+ .topbar{height:64px;min-height:64px;padding:0 13px}
+ .topbar-brand strong{font-size:16px;letter-spacing:2.4px}
+ .top-mark{width:39px;height:39px}
+ .composer-wrap{width:calc(100% - 20px);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .composer{padding:13px 13px 12px;border-radius:22px;box-shadow:0 12px 32px rgba(25,31,38,.14)}
+ .composer-mode-row{gap:8px;padding-bottom:10px;margin-bottom:8px}
+ .composer-select-wrap{display:block}
+ .composer-select-wrap>span{display:block;font-size:10px;margin:0 0 5px 4px}
+ .composer-select-wrap select{height:47px;padding:0 10px;font-size:14px;border-radius:13px}
+ .composer textarea{font-size:17px;min-height:48px;padding:8px 4px 12px}
+ .composer-toolbar{padding-top:8px;gap:8px}
+ .toolbar-left{gap:7px;flex:1}
+ .toolbar-left .tool-btn{height:45px;min-width:43px;padding:0 10px;font-size:17px}
+ .toolbar-left .tool-btn span{display:none}
+ .plus-btn,.at-btn{width:45px;min-width:45px;padding:0!important}
+ .toolbar-right{gap:9px}
+ .mic-btn{width:48px;height:48px;font-size:21px}
+ .send-btn{width:50px;height:50px;font-size:27px}
+ .composer-caption{font-size:10px;margin-top:8px}
+ .composer-popover{left:0;bottom:calc(100% + 10px);width:min(420px,calc(100vw - 38px));border-radius:22px}
+ .tools-menu{left:0}
+ .composer-popover button{min-height:70px}
+ .composer-popover b{font-size:17px}.composer-popover small{font-size:13px}
+ .popover-icon{width:46px;height:46px;flex-basis:46px}
+ .welcome h1{font-size:30px}
+ .welcome-subtitle{font-size:15px}
+ .suggestion-card{min-height:78px}
+ .suggestion-card b{font-size:13px}.suggestion-card small{font-size:11px}
+ .chat-stream{padding:17px 13px 25px}
+ .message-bubble{font-size:15px;line-height:1.65}
+ .panel-head h2{font-size:24px}
+}
+@media(max-width:380px){
+ .composer-select-wrap select{font-size:12px;padding:0 7px}
+ .composer-mode-row{grid-template-columns:1fr 1fr;gap:6px}
+ .toolbar-left{gap:5px}.toolbar-left .tool-btn{min-width:39px;width:39px}
+ .plus-btn,.at-btn{min-width:39px;width:39px}
+ .mic-btn{width:43px;height:43px}.send-btn{width:46px;height:46px}
+}
