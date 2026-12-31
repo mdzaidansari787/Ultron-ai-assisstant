@@ -62,7 +62,7 @@
         <div class="topbar-center"><span class="live-indicator" id="connectionDot"></span><span id="connectionLabel">Checking connection</span></div>
         <div class="topbar-actions">
           <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
-          <button class="icon-btn" id="exportChatBtn" title="Export current chat" aria-label="Export current chat">⇩</button>
+          <button class="top-new-chat" id="newChatTopBtn" type="button"><span>＋</span> New chat</button>
         </div>
       </header>
 
@@ -99,6 +99,8 @@
               <input id="fileInput" type="file" accept="image/*,.pdf,.docx,.txt,.md,.csv,.json" multiple hidden>
               <button class="tool-btn" id="webBtn" type="button" aria-pressed="false" title="Search the web">◎ <span>Web</span></button>
               <button class="tool-btn" id="thinkBtn" type="button" aria-pressed="false" title="Use the reasoning model">◈ <span>Think</span></button>
+            </div>
+            <div class="toolbar-settings" aria-label="Assistant configuration">
               <select class="model-select" id="modelSelect" aria-label="AI model"><option value="gemma">Gemma · Standard</option><option value="glm">GLM · Fast</option><option value="oss">GPT-OSS · Reasoning</option></select>
               <select class="mode-select" id="modeSelect" aria-label="Assistant mode">
                 <option value="assistant">Assistant</option><option value="study">Study</option><option value="coding">Coding</option><option value="writing">Writing</option><option value="math">Math</option><option value="translate">Translate</option><option value="research">Research</option>
